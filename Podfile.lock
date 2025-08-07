@@ -1,0 +1,20 @@
+PODS:
+  - WCDB.objc (2.1.13):
+    - WCDBOptimizedSQLCipher (= 1.4.7)
+  - WCDBOptimizedSQLCipher (1.4.7)
+
+DEPENDENCIES:
+  - WCDB.objc
+
+SPEC REPOS:
+  trunk:
+    - WCDB.objc
+    - WCDBOptimizedSQLCipher
+
+SPEC CHECKSUMS:
+  WCDB.objc: d2fa2c28331d744e59911d0d6b4563a4c294ad8c
+  WCDBOptimizedSQLCipher: 9bceac087eff9625b151838d3a30364f53f71ad9
+
+PODFILE CHECKSUM: 750c77bd9106f915ad807f865187821c2778eed4
+
+COCOAPODS: 1.16.2
