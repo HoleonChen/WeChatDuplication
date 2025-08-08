@@ -15,7 +15,6 @@ NS_ASSUME_NONNULL_BEGIN
 @interface SessionManager : NSObject
 
 @property(nonatomic, strong)WCTDatabase* sessionListDB;
-@property(nonatomic, strong)UserDelegate* userDelegate;
 
 #pragma mark -- SessionListDB 方法
 

@@ -13,7 +13,7 @@
 #pragma mark -- SessionListDB 方法
 - (void)SessionListDBInitWithIdentifier:(NSInteger)identifier{
     NSString *homePath = NSHomeDirectory();
-    NSString *userProfilePath = [NSString stringWithFormat:@"%@/%ld/%@",homePath,static_cast<long>([self.userDelegate GetIdentifier]),@"Profile"];
+    NSString *userProfilePath = [NSString stringWithFormat:@"%@/%ld/%@",homePath,[[UserDelegate sharedInstance] GetIdentifier],@"Profile"];
     NSString *path = [userProfilePath stringByAppendingPathComponent:@"sessionList.db"];
     self.sessionListDB = [[WCTDatabase alloc] initWithPath:path];
     [self.sessionListDB createTable:@"SessionList" withClass:SessionList.class];
@@ -21,36 +21,50 @@
 
 - (SessionList *)CreateSessionWithIdentifier:(NSInteger)targetIdentifier WithName:(NSString *)targetName{
     NSString *homePath = NSHomeDirectory();
-    NSString *sessionsPath = [NSString stringWithFormat:@"%@/%ld/%@",homePath,static_cast<long>([self.userDelegate GetIdentifier]),@"Sessions"];
-    NSString *path = [NSString stringWithFormat:@"%@/%ld.db",sessionsPath,static_cast<long>(targetIdentifier)];
+    NSString *sessionsPath = [NSString stringWithFormat:@"%@/%ld/%@",homePath,[[UserDelegate sharedInstance] GetIdentifier],@"Sessions"];
+    NSString *path = [NSString stringWithFormat:@"%@/%ld.db",sessionsPath,targetIdentifier];
     WCTDatabase *messageList = [[WCTDatabase alloc] initWithPath:path];
     [messageList createTable:@"MessageList" withClass:MessageList.class];
     SessionList *newSession = [[SessionList alloc] init];
     newSession.identifier = targetIdentifier;
     newSession.name = targetName;
     newSession.path = path;
-    newSession.avatarPath = [self.userDelegate GetAvatarPathWithIdentifier:targetIdentifier];
+    newSession.avatarPath = [[UserDelegate sharedInstance] GetAvatarPathWithIdentifier:targetIdentifier];
     return newSession;
 }
 
 - (BOOL)SessionAdd:(SessionList *)session{
-    if(!session||!self.sessionListDB){
-        return NO;
-    }
+    NSString *homePath = NSHomeDirectory();
+    NSString *userProfilePath = [NSString stringWithFormat:@"%@/%ld/%@",homePath,[[UserDelegate sharedInstance] GetIdentifier],@"Profile"];
+    NSString *path = [userProfilePath stringByAppendingPathComponent:@"sessionList.db"];
+    self.sessionListDB = [[WCTDatabase alloc] initWithPath:path];
     return [self.sessionListDB insertObject:session intoTable:@"SessionList"];
 }
 
 - (BOOL)SessionRemove:(NSInteger)identifier{
-    return [self.sessionListDB deleteFromTable:@"SessionList" where:SessionList.identifier == identifier];
+    NSString *homePath = NSHomeDirectory();
+    NSString *userProfilePath = [NSString stringWithFormat:@"%@/%ld/%@",homePath,[[UserDelegate sharedInstance] GetIdentifier],@"Profile"];
+    NSString *path = [userProfilePath stringByAppendingPathComponent:@"sessionList.db"];
+    self.sessionListDB = [[WCTDatabase alloc] initWithPath:path];
+
+    return [self.sessionListDB deleteFromTable:@"SessionList" where:@{@"identifier":@(identifier)}];
 }
 
 - (NSString *)GetMessageListPathWithSessionIdentifier:(NSInteger)sessionIdentifier{
-    NSString *path = [self.sessionListDB getObjectOfClass:SessionList.class fromTable:@"SessionList" where:SessionList.identifier == sessionIdentifier];
-    return path;
+    NSString *homePath = NSHomeDirectory();
+    NSString *userProfilePath = [NSString stringWithFormat:@"%@/%ld/%@",homePath,[[UserDelegate sharedInstance] GetIdentifier],@"Profile"];
+    NSString *path = [userProfilePath stringByAppendingPathComponent:@"sessionList.db"];
+    self.sessionListDB = [[WCTDatabase alloc] initWithPath:path];
+    NSString *messagePath = [self.sessionListDB getObjectOfClass:SessionList.class fromTable:@"SessionList" where:@{@"identifier":@(sessionIdentifier)}];
+    return messagePath;
 }
 
 - (NSArray<SessionList *> *)GetAllSessions{
-    NSArray<SessionList *> *allSessions = [self.sessionListDB getObjectOfClass:SessionList.class fromTable:@"SessionList" orders:SessionList.lastActiveTime];
+    NSString *homePath = NSHomeDirectory();
+    NSString *userProfilePath = [NSString stringWithFormat:@"%@/%ld/%@",homePath,[[UserDelegate sharedInstance] GetIdentifier],@"Profile"];
+    NSString *path = [userProfilePath stringByAppendingPathComponent:@"sessionList.db"];
+    self.sessionListDB = [[WCTDatabase alloc] initWithPath:path];
+    NSArray<SessionList *> *allSessions = [self.sessionListDB getObjectOfClass:SessionList.class fromTable:@[@"lastActiveTime DESC"]];
     return allSessions;
 }
 
@@ -73,8 +87,10 @@
 - (NSArray<MessageList *> *)GetAllMessageWithSessionIdentifier:(NSInteger)sessionIdentifier{
     NSString *path = [self GetMessageListPathWithSessionIdentifier:sessionIdentifier];
     WCTDatabase *messageList = [[WCTDatabase alloc] initWithPath:path];
-    NSArray<MessageList *> *allMessageList = [messageList getObjectOfClass:MessageList.class fromTable:@"MessageList" orders:MessageList.date];
+    NSArray<MessageList *> *allMessageList = [messageList getObjectOfClass:MessageList.class fromTable:@"MessageList" orders:@[@"date DESC"]];
     return allMessageList;
 }
+
+
 
 @end

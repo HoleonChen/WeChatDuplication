@@ -5,8 +5,8 @@
 //  Created by Holeon on 2025/8/6.
 //
 
-#import "MainViewController.h"
+#import "MainTabBarController.h"
 
-@implementation MainViewController
+@implementation MainTabBarController
 
 @end

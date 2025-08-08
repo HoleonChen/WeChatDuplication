@@ -15,7 +15,7 @@
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         sharedInstance = [[UserDelegate alloc] init];
-        [sharedInstance UserProfileInit]; // 初始化数据库
+        [sharedInstance UserProfileDBInit]; // 初始化数据库
     });
     return sharedInstance;
 }
@@ -65,7 +65,7 @@
     return self.identifier;
 }
 
-- (void)UserProfileInit{
+- (void)UserProfileDBInit{
     self.homePath = NSHomeDirectory();
     NSString *userProfilePath = [self.homePath stringByAppendingPathComponent:@"userProfile.db"];
     self.userProfileDB = [[WCTDatabase alloc] initWithPath:userProfilePath];
@@ -79,18 +79,27 @@
     return [self.userProfileDB insertObject:userProfile intoTable:@"UserProfile"];
 }
 
+- (UserProfile *)GetUserWithIdentifier:(NSInteger)identifier{
+    return [self.userProfileDB getObjectOfClass:UserProfile.class fromTable:@"UserProfile" where:@{@"userIdentifier":@(identifier)}];
+}
+
 - (BOOL)AvatarUpdateWithIdentifier:(NSInteger)identifier WithPath:(nonnull NSString *)path{
     if(!self.userProfileDB){
         return NO;
     }
-    return [self.userProfileDB updateTable:@"UserProfile" setProperty:UserProfile.avatarPath toValue:path where:UserProfile.userIdentifier == identifier];
+    return [self.userProfileDB updateTable:@"UserProfile" setProperty:UserProfile.avatarPath toValue:path where:UserProfile == identifier];
 }
 
 - (NSString *)GetAvatarPathWithIdentifier:(NSInteger)identifier{
     if(!self.userProfileDB){
         return nil;
     }
-    UserProfile *userProfile =  [self.userProfileDB getObjectOfClass:UserProfile.class fromTable:@"UserProfile" where:UserProfile.userIdentifier == identifier];
+    UserProfile *userProfile =  [self.userProfileDB getObjectOfClass:UserProfile.class fromTable:@"UserProfile" where:@{@"userIdentifier":@(identifier)}];
+    return userProfile.avatarPath;
+}
+
+- (NSString *)GetAvatarPathWithUserName:(NSString *)userName{
+    UserProfile *userProfile =  [self.userProfileDB getObjectOfClass:UserProfile.class fromTable:@"UserProfile" where:@{@"userName":userName}];
     return userProfile.avatarPath;
 }
 

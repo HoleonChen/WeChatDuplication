@@ -42,14 +42,21 @@
         return NO;
     }
     
-    return [self.userDatabase updateTable:@"UserModel" setProperties:UserModel.passWord toObject:user where:UserModel.identifier == user.identifier];
+    return [self.userDatabase updateTable:@"UserModel" setProperties:@"passWord" toObject:user where:@{@"identifier":@(user.identifier)}];
 }
 
 - (UserModel *)DatabaseGetWithUserName:(NSString *)userName{
     if (!self.userDatabase) {
             return nil;
         }
-        return [self.userDatabase getObjectsOfClass:UserModel.class fromTable:@"UserModel" where:UserModel.userName == userName].firstObject;
+    return [self.userDatabase getObjectsOfClass:UserModel.class fromTable:@"UserModel" where:@{@"userName":userName}].firstObject;
+}
+
+- (UserModel *)DatabaseGetWithUserID:(NSInteger)identifier{
+    if (!self.userDatabase) {
+            return nil;
+        }
+    return [self.userDatabase getObjectOfClass:UserModel.class fromTable:@"UserModel" where:@{@"identifier":@(identifier)}];
 }
 
 @end

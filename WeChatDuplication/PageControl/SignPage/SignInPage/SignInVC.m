@@ -67,7 +67,7 @@
 
 - (UITextField *)userNameTextField {
     if(!_userNameTextField) {
-        _userNameTextField = [[UITextField alloc] initWithFrame:CGRectMake(40, 250, SCREEN_WIDTH-80, 50)];
+        _userNameTextField = [[UITextField alloc] initWithFrame:CGRectMake(40, 250, SCREEN_WIDTH-80, 40)];
         _userNameTextField.placeholder = @"用户名";
         _userNameTextField.borderStyle = UITextBorderStyleRoundedRect;
         _userNameTextField.autocapitalizationType = UITextAutocapitalizationTypeNone;
@@ -77,7 +77,7 @@
 
 - (UITextField *)passWordTextField {
     if(!_passWordTextField) {
-        _passWordTextField = [[UITextField alloc] initWithFrame:CGRectMake(40, 320, SCREEN_WIDTH-80, 50)];
+        _passWordTextField = [[UITextField alloc] initWithFrame:CGRectMake(40, 320, SCREEN_WIDTH-80, 40)];
         _passWordTextField.placeholder = @"密码";
         _passWordTextField.secureTextEntry = YES;
         _passWordTextField.borderStyle = UITextBorderStyleRoundedRect;
@@ -94,6 +94,7 @@
         _signInButton.titleLabel.font = [UIFont systemFontOfSize:18];
         _signInButton.layer.cornerRadius = 5;
         _signInButton.layer.masksToBounds = YES;
+        [_signInButton addTarget:self action:@selector(signInClick) forControlEvents:UIControlEventTouchUpInside];
     }
     return _signInButton;
 }
@@ -104,6 +105,7 @@
         [_signUpPageButton setTitle:@"注册账号" forState:UIControlStateNormal];
         [_signUpPageButton setTitleColor:[UIColor colorWithRed:90/255.0 green:195/255.0 blue:75/255.0 alpha:1] forState:UIControlStateNormal];
         _signUpPageButton.titleLabel.font = [UIFont systemFontOfSize:14];
+        [_signUpPageButton addTarget:self action:@selector(signUpPageClick) forControlEvents:UIControlEventTouchUpInside];
     }
     return _signUpPageButton;
 }

@@ -8,7 +8,7 @@
 #import "AppDelegate.h"
 #import "SignInVC.h"
 #import "UserDelegate.h"
-#import "MainViewController.h"
+#import "MainTabBarController.h"
 
 
 @interface AppDelegate ()
@@ -36,7 +36,7 @@
 // 切换到主界面
 - (void)switchToMainInterface {
     // 1. 创建主界面控制器
-    MainViewController *mainVC = [[MainViewController alloc] init];
+    MainTabBarController *mainVC = [[MainTabBarController alloc] init];
     
     // 2. 嵌入导航控制器（可选，根据需求）
     UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:mainVC];

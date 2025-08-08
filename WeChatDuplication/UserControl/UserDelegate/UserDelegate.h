@@ -10,6 +10,7 @@
 #import "UserProfile.h"
 #import "UserModel.h"
 #import "UserDataBaseManager.h"
+#import "UserProfile+WCTTableCoding.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -26,12 +27,14 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)loginWithUsername:(NSString *)username password:(NSString *)password;
 - (void)logout;
 
-- (void)UserProfileInit;
+- (void)UserProfileDBInit;
 - (void)SignInWithIdentifier:(NSInteger)identifier;
 - (NSInteger)GetIdentifier;
 - (BOOL)UserProfileAdd:(UserProfile *)userProfile;
+- (UserProfile *)GetUserWithIdentifier:(NSInteger)targetIdentifier;
 - (BOOL)AvatarUpdateWithIdentifier:(NSInteger)identifier WithPath:(NSString *)path;
 - (NSString *)GetAvatarPathWithIdentifier:(NSInteger)identifier;
+- (NSString *)GetAvatarPathWithUserName:(NSString *)userName;
 
 @end
 

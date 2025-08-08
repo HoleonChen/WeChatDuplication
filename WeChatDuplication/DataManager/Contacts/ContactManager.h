@@ -17,6 +17,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)ContactAdd:(Contact *)newContact WithIdentifier:(NSInteger)userIdentifier;
 - (void)RemoveContactWithIdentifier:(NSInteger)targetIdentifier WithUserIdentifier:(NSInteger)userIdentifier;
 - (NSArray<Contact *> *)GetAllContactsWithIdentifier:(NSInteger)userIdentifier;
+- (BOOL)isUserExist:(NSInteger)targetIdentifier Withidentifier:(NSInteger)userIdentifier;
 
 @end
 

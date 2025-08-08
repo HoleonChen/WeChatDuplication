@@ -11,25 +11,24 @@
 
 - (void)MomentDBInitWithIdentifier:(NSInteger)userIdentifier{
     NSString *homePath = NSHomeDirectory();
-    NSString *momentPath = [NSString stringWithFormat:@"%@/%ld/%@/%@",homePath,static_cast<long>(userIdentifier),@"Profile",@"moments.db"];
+    NSString *momentPath = [NSString stringWithFormat:@"%@/%ld/%@/%@",homePath,userIdentifier,@"Profile",@"moments.db"];
     WCTDatabase *momentDB = [[WCTDatabase alloc] initWithPath:momentPath];
     [momentDB createTable:@"MomentDB" withClass:Moment.class];
 }
 
 - (void)MomentAdd:(Moment *)newMoment WithIdentifier:(NSInteger)userIdentifier{
     NSString *homePath = NSHomeDirectory();
-    NSString *momentPath = [NSString stringWithFormat:@"%@/%ld/%@/%@",homePath,static_cast<long>(userIdentifier),@"Profile",@"moments.db"];
+    NSString *momentPath = [NSString stringWithFormat:@"%@/%ld/%@/%@",homePath,userIdentifier,@"Profile",@"moments.db"];
     WCTDatabase *momentDB = [[WCTDatabase alloc] initWithPath:momentPath];
     [momentDB insertObject:newMoment intoTable:@"MomentDB"];
 }
 
 - (void)MomentRemoveWithDate:(NSDate *)momentDate WithIdentifier:(NSInteger)userIdentifier{
     NSString *homePath = NSHomeDirectory();
-    NSString *momentPath = [NSString stringWithFormat:@"%@/%ld/%@/%@",homePath,static_cast<long>(userIdentifier),@"Profile",@"moments.db"];
+    NSString *momentPath = [NSString stringWithFormat:@"%@/%ld/%@/%@",homePath,userIdentifier,@"Profile",@"moments.db"];
     WCTDatabase *momentDB = [[WCTDatabase alloc] initWithPath:momentPath];
     [momentDB deleteFromTable:@"MomentDB" where:Moment.date == momentDate];
 }
-
 
 - (NSArray<Moment *> *)GetAllMomentWithIdentifier:(NSInteger)userIdentifier{
     NSString *homePath = NSHomeDirectory();

@@ -21,6 +21,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)DatabaseInsert:(UserModel *)user;
 - (BOOL)DatabaseUpdate:(UserModel *)user;
 - (UserModel *)DatabaseGetWithUserName:(NSString *)userName;
+- (UserModel *)DatabaseGetWithUserID:(NSInteger)identifier
 
 @end
 

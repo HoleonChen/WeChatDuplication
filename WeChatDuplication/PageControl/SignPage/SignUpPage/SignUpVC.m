@@ -5,13 +5,6 @@
 //  Created by Holeon on 2025/7/26.
 //
 
-//
-//  SignUpVC.m
-//  WeChatDuplication
-//
-//  Created by Holeon on 2025/7/26.
-//
-
 #import "SignUpVC.h"
 #import "UserModel.h"
 #import "UserDataBaseManager.h"
